@@ -1,28 +1,24 @@
-import { useContext } from 'react'
 import { Link } from 'react-router'
-import { BookContext } from '../../context/BookContext'
 
-const ListedWish = () => {
-    const { wishlistBooks } = useContext(BookContext)
-
+const ListedWish = ({ books }) => {
     return (
         <section>
             <div className="mb-6 flex items-end justify-between">
                 <div>
                     <h1 className="text-2xl font-bold md:text-3xl">My Wishlist</h1>
                     <p className="mt-1 text-base-content/60">
-                        {wishlistBooks.length} {wishlistBooks.length === 1 ? 'book' : 'books'} saved
+                        {books.length} {books.length === 1 ? 'book' : 'books'} saved
                     </p>
                 </div>
             </div>
 
-            {wishlistBooks.length === 0 ? (
+            {books.length === 0 ? (
                 <p className="rounded-2xl bg-base-100 p-8 text-center text-base-content/60 shadow-sm">
                     Your wishlist is empty. Add a book you would like to read.
                 </p>
             ) : (
                 <div className="grid gap-6 lg:grid-cols-2">
-                    {wishlistBooks.map((book) => (
+                    {books.map((book) => (
                         <article
                             key={book.bookId}
                             className="card grid overflow-hidden border border-base-300/60 bg-base-100 shadow-sm transition-shadow hover:shadow-lg sm:grid-cols-[minmax(220px,40%)_minmax(0,1fr)]"

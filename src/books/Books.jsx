@@ -1,7 +1,27 @@
+import { useContext, useState } from 'react'
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs'
-
+import { BookContext } from '../context/BookContext'
 import ListedRead from '../Components/listedBooks/ListedRead'
 import ListedWish from '../Components/listedBooks/ListedWish'
+
+const sortBooks = (books, sortBy) => {
+    const sortedBooks = [...books]
+
+    switch (sortBy) {
+        case 'pages-asc':
+            return sortedBooks.sort((first, second) => first.totalPages - second.totalPages)
+        case 'pages-desc':
+            return sortedBooks.sort((first, second) => second.totalPages - first.totalPages)
+        case 'rating-desc':
+            return sortedBooks.sort((first, second) => second.rating - first.rating)
+        case 'year-desc':
+            return sortedBooks.sort((first, second) => second.yearOfPublishing - first.yearOfPublishing)
+        case 'title-asc':
+            return sortedBooks.sort((first, second) => first.bookName.localeCompare(second.bookName))
+        default:
+            return sortedBooks
+    }
+}
 
 const shelves = [
     { label: 'Read', note: 'Books you have finished.', List: ListedRead },
@@ -18,10 +38,12 @@ const spines = [
     ['h-36', 'w-7', 'bg-emerald-300'],
 ]
 
-const Books = () => (
-    <main className="min-h-screen bg-stone-50 text-stone-900">
+const Books = () => {
+    const { storeBooks, wishlistBooks } = useContext(BookContext)
+    const [sortBy, setSortBy] = useState('default')
 
-       
+    return (
+      <main className="min-h-screen bg-stone-50 text-stone-900">
         <header className="bg-emerald-950 text-stone-50">
             <div className="mx-auto flex max-w-6xl items-end justify-between gap-10 px-5 pt-14 sm:px-8 md:pt-20">
                 <div className="pb-10 md:pb-14">
@@ -44,6 +66,23 @@ const Books = () => (
         </header>
 
         <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-14">
+            <div className="mb-6 flex justify-end">
+                <label className="flex items-center gap-3 text-sm font-medium text-stone-700">
+                    <span>Sort by</span>
+                    <select
+                        className="select select-bordered bg-white"
+                        value={sortBy}
+                        onChange={(event) => setSortBy(event.target.value)}
+                    >
+                        <option value="default">Added order</option>
+                        <option value="pages-asc">Pages: low to high</option>
+                        <option value="pages-desc">Pages: high to low</option>
+                        <option value="rating-desc">Rating: high to low</option>
+                        <option value="year-desc">Newest published</option>
+                        <option value="title-asc">Title: A to Z</option>
+                    </select>
+                </label>
+            </div>
             <Tabs>
                 <TabList aria-label="Book collections" className="flex gap-8 border-b border-stone-300">
                     {shelves.map(({ label }) => (
@@ -60,13 +99,19 @@ const Books = () => (
                     <TabPanel key={label}>
                         <p className="mt-6 text-stone-600">{note}</p>
                         <div className="mt-6">
-                            <List />
+                            <List
+                                books={sortBooks(
+                                    label === 'Read' ? storeBooks : wishlistBooks,
+                                    sortBy
+                                )}
+                            />
                         </div>
                     </TabPanel>
                 ))}
             </Tabs>
         </section>
-    </main>
-)
+      </main>
+    )
+}
 
 export default Books

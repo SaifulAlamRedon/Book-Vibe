@@ -1,26 +1,22 @@
-import { useContext } from 'react'
 import { Link } from 'react-router'
-import { BookContext } from '../../context/BookContext'
 
-const ListedRead = () => {
-    const { storeBooks } = useContext(BookContext)
-
+const ListedRead = ({ books }) => {
     return (
         <section>
             <div className="mb-6">
                 <h1 className="text-2xl font-bold md:text-3xl">Books I've Read</h1>
                 <p className="mt-1 text-base-content/60">
-                    {storeBooks.length} {storeBooks.length === 1 ? 'book' : 'books'} completed
+                    {books.length} {books.length === 1 ? 'book' : 'books'} completed
                 </p>
             </div>
 
-            {storeBooks.length === 0 ? (
+            {books.length === 0 ? (
                 <p className="rounded-2xl bg-base-100 p-8 text-center text-base-content/60 shadow-sm">
                     Your read list is empty. Mark a book as read to see it here.
                 </p>
             ) : (
                 <div className="grid gap-6 lg:grid-cols-2">
-                    {storeBooks.map((book) => (
+                    {books.map((book) => (
                         <article
                             key={book.bookId}
                             className="card grid overflow-hidden border border-base-300/60 bg-base-100 shadow-sm transition-shadow hover:shadow-lg sm:grid-cols-[minmax(220px,40%)_minmax(0,1fr)]"
